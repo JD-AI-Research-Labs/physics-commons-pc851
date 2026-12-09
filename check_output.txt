@@ -1,0 +1,4 @@
+19 feasible radii; sum 6.31256417
+Official whole-event J 0.069680300855; required J <= 0.069805
+Improvement over unrounded baseline 0.000224359076
+Independent first-pulse J 0.069680299011; end of audit window t=80

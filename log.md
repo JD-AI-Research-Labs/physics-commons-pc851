@@ -1,0 +1,5 @@
+# Arbeitsprotokoll
+
+- 9. Dezember 2026. Aufgabenstellung, publizierten Entwurf, Prüfprogramm und Vorarbeit zur Untergrenze in [Issue 315](https://github.com/OpenRSI-Foundation/physics-commons/issues/315) abgeglichen. Der Entwurf stammt von Walter Lehn. Das unveränderte Prüfprogramm reproduziert den gespeicherten Benchmark und besteht 16 von 16 Selbsttests.
+- Suchsimulator für 150 Zeitintervalle implementiert. Lokale Kraftspitzen mit 19 einseitig bzw. vorwärts gebildeten Differenzen sensitiviert, eine Schrittbegrenzung gesetzt und für jede Radienänderung die obere Hüllkurve durch ein lineares Programm angenähert. Die tatsächliche erneute Simulation entschied über die Annahme eines Schrittes. [Suchverlauf](search_output.txt)
+- Für die auf acht Dezimalstellen gerundeten Radien den unmodifizierten Checker über den gesamten Stoß ausgeführt. Er bestätigt Teil (a) mit einem normierten Kraftmaximum von 0,06968030085526691. Eine unabhängige adaptive DOP853-Rechnung und der separate Audit bestätigen die Hauptspitze. [Ergebnis](verdict.json) · [Audit](audit.md)

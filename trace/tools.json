@@ -1,0 +1,109 @@
+{
+  "scope": "Redacted contribution-specific file creation events and a complete command/output replay of the successful numerical workflow. User identities, private paths, handles for processes, unrelated tasks and private chat content are omitted. Directory aliases in the command labels match the README.",
+  "development": [
+    {
+      "time_utc": "2026-12-09T13:06:27.349Z",
+      "tool": "apply_patch",
+      "files_added": [
+        "README.md",
+        "log.md",
+        "screen.cpp",
+        "search.py"
+      ],
+      "command_content": "See the respective files in this repository.",
+      "returned_text": [
+        {
+          "type": "input_text",
+          "text": "{}"
+        }
+      ]
+    },
+    {
+      "time_utc": "2026-12-09T13:07:30.596Z",
+      "tool": "apply_patch",
+      "files_added": [
+        "independent.py"
+      ],
+      "command_content": "See the respective files in this repository.",
+      "returned_text": [
+        {
+          "type": "input_text",
+          "text": "{}"
+        }
+      ]
+    },
+    {
+      "time_utc": "2026-12-09T13:08:14.982Z",
+      "tool": "apply_patch",
+      "files_added": [
+        "verify.py",
+        "audit.md"
+      ],
+      "command_content": "See the respective files in this repository.",
+      "returned_text": [
+        {
+          "type": "input_text",
+          "text": "{}"
+        }
+      ]
+    }
+  ],
+  "replay": [
+    {
+      "time_utc": "2026-12-09T13:09:14.771101+00:00",
+      "command": "git -C upstream rev-parse HEAD",
+      "exit_code": 0,
+      "stdout": "a6b7b934e9c3f463edd26faf22a8a55e2ada01a3\n",
+      "operation": "replay"
+    },
+    {
+      "time_utc": "2026-12-09T13:09:14.779215+00:00",
+      "command": "python3 -I upstream/check.py --selftest",
+      "exit_code": 0,
+      "stdout": "PASS  bare wall gives J = 1                                          J = 0.999999970 (h: 1.000006841, h/2: 1.000001688)\nPASS  two-sphere Hertz peak vs closed form                           sim 0.656631650, exact 0.656631951; velocities after -0.000000, 1.000000 (exact 0, 1)\nPASS  J independent of v0 and modulus                                0.332724848 vs 0.332724848\nPASS  energy conserved, final velocities ordered away from the wall  energy error 3.36e-09\nPASS  stopping diagnostics consistent                                max overlap -7.89e-06, max approach speed -2.53e-02, wall impulse 2.330448, 1 wall episodes\nPASS  RK4 cross-check                                                Verlet 0.33272485, RK4 0.33272488\nPASS  rejects: too few radii                                         radii must be a list of exactly 19 numbers\nPASS  rejects: radius below rmin                                     radius 1 = 0.1 outside [0.135, 1]\nPASS  rejects: radius above rmax                                     radius 1 = 1.2 outside [0.135, 1]\nPASS  rejects: length exceeded                                       sum of radii 9.5 exceeds 7.88\nPASS  rejects: NaN radius                                            radius 1 is not a finite number\nPASS  rejects: string radius                                         radius 1 is not a finite number\nPASS  rejects: unknown instance                                      unknown instance 'P1-99' (known: P1-19)\nPASS  rejects: false claim                                           claimed_J 0.2 does not match the computed J 0.39069882 (tolerance 1e-05)\nPASS  rejects: event not finished within the step budget             no benchmark value: coarse run: event not finished within 2000 steps\nPASS  accepts the uniform chain                                      J = 0.39069882\n16/16 passed\n",
+      "operation": "replay"
+    },
+    {
+      "time_utc": "2026-12-09T13:09:17.006800+00:00",
+      "command": "python3 -I upstream/check.py upstream/example_submission.json",
+      "exit_code": 0,
+      "stdout": "{\n \"valid\": true,\n \"instance\": \"P1-19\",\n \"J\": 0.06990465993143806,\n \"J_h\": 0.06990452559688036,\n \"J_h2\": 0.06990462634779863,\n \"error_estimate\": 3.358363942496112e-08,\n \"t_peak\": 18.80783762988549,\n \"t_end\": 9438.711064974324,\n \"steps_fine\": 375484,\n \"energy_error\": 2.9051336891683377e-09,\n \"runs\": {\n  \"h=0.01\": {\n   \"J\": 0.06990452559688036,\n   \"t_peak\": 18.80783762991081,\n   \"t_end\": 1033.0739128815599,\n   \"steps\": 183804,\n   \"free_flight_jumps\": 61,\n   \"energy_error\": 1.413193251309508e-08,\n   \"max_final_overlap\": -1.374090595618327e-05,\n   \"max_final_approach_speed\": -0.0032808345454082843,\n   \"wall_impulse\": 3.032466183677283,\n   \"wall_episodes\": 1,\n   \"t_first_wall\": 5.852025490888165,\n   \"t_last_wall\": 53.5827837371601,\n   \"t_last_contact\": 1033.0733518052903,\n   \"last_contact\": \"bodies 2 and 3\",\n   \"wall_peaks\": [\n    {\n     \"J\": 0.06990452559688036,\n     \"t_peak\": 18.80783762991081,\n     \"t_start\": 5.852025490888165,\n     \"t_stop\": 53.5827837371601\n    }\n   ],\n   \"J_second_episode\": 0.0,\n   \"v_final\": [\n    -0.6592904056964523,\n    -0.656009571151044,\n    -0.5996675479272464,\n    -0.5505352668276461,\n    -0.46827277824636865,\n    -0.427760542905733,\n    -0.2767244375791178,\n    -0.2646427519165104,\n    -0.24769600964498406,\n    -0.22225040292522233,\n    -0.198277472485886,\n    -0.18719030596438987,\n    -0.18236231880497894,\n    -0.17123294978640513,\n    -0.13251929716181166,\n    -0.10050864652862466,\n    -0.0640716912820596,\n    -0.05396575197816766,\n    -0.0130736749898842,\n    -0.00583681383156439\n   ]\n  },\n  \"h=0.005\": {\n   \"J\": 0.06990462634779863,\n   \"t_peak\": 18.80783762988549,\n   \"t_end\": 9438.711064974324,\n   \"steps\": 375484,\n   \"free_flight_jumps\": 60,\n   \"energy_error\": 2.9051336891683377e-09,\n   \"max_final_overlap\": -2.5702865968924016e-07,\n   \"max_final_approach_speed\": -0.0024456897518274623,\n   \"wall_impulse\": 3.0324661257587597,\n   \"wall_episodes\": 1,\n   \"t_first_wall\": 5.851464414618671,\n   \"t_last_wall\": 53.5827837374081,\n   \"t_last_contact\": 9438.710784436189,\n   \"last_contact\": \"bodies 3 and 4\",\n   \"wall_peaks\": [\n    {\n     \"J\": 0.06990462634779863,\n     \"t_peak\": 18.80783762988549,\n     \"t_start\": 5.851464414618671,\n     \"t_stop\": 53.5827837374081\n    }\n   ],\n   \"J_second_episode\": 0.0,\n   \"v_final\": [\n    -0.6613150179794084,\n    -0.6433752822996229,\n    -0.5572879318482279,\n    -0.4715943354452814,\n    -0.46914864569345394,\n    -0.4277606285079986,\n    -0.2767243050883053,\n    -0.26463961491119636,\n    -0.24770071280950445,\n    -0.2222564364338476,\n    -0.19827798583600198,\n    -0.187193878227591,\n    -0.18240074410014273,\n    -0.1712285564197758,\n    -0.13251769607456365,\n    -0.10052138252911702,\n    -0.06405085765539419,\n    -0.05397752428979262,\n    -0.013080468032265183,\n    -0.005843838593797237\n   ]\n  }\n },\n \"sum_r\": 6.315843,\n \"record_J\": 0.069905,\n \"improves_record\": false\n}\n",
+      "operation": "replay"
+    },
+    {
+      "time_utc": "2026-12-09T13:09:19.391081+00:00",
+      "command": "c++ -O3 -std=c++17 -shared -fPIC screen.cpp -o screen.so",
+      "exit_code": 0,
+      "stdout": "",
+      "operation": "replay"
+    },
+    {
+      "time_utc": "2026-12-09T13:09:19.526032+00:00",
+      "command": "python3 search.py ./screen.so upstream/example_submission.json candidate.json",
+      "exit_code": 0,
+      "stdout": "  2 0.0698983318 trust 0.00288 scale 0.25\n  3 0.0698713290 trust 0.001872 scale 1\n  4 0.0698092248 trust 0.0024336 scale 0.25\n  6 0.0698053425 trust 0.000632736 scale 0.25\n  7 0.0697768979 trust 0.000411278 scale 1\n  8 0.0697493551 trust 0.000534662 scale 1\n  9 0.0697235482 trust 0.00069506 scale 0.5\n 10 0.0697202700 trust 0.000903579 scale 0.25\n 11 0.0697184558 trust 0.000587326 scale 0.0625\n 12 0.0697093473 trust 0.000381762 scale 1\n 13 0.0697075976 trust 0.000496291 scale 0.5\n 14 0.0696963110 trust 0.000645178 scale 0.5\n 15 0.0696936802 trust 0.000838731 scale 0.25\n 16 0.0696922289 trust 0.000545175 scale 0.125\n 18 0.0696922206 trust 0.000141746 scale 0.125\n 19 0.0696857362 trust 9.21346e-05 scale 1\n 20 0.0696827075 trust 0.000119775 scale 0.5\n 21 0.0696819523 trust 0.000155707 scale 0.0625\n 23 0.0696817793 trust 4.04839e-05 scale 1\n 24 0.0696751578 trust 5.26291e-05 scale 1\n 25 0.0696746123 trust 6.84179e-05 scale 0.125\n 28 0.0696740640 trust 7.11546e-06 scale 1\n 29 0.0696720027 trust 9.2501e-06 scale 1\n 30 0.0696719801 trust 1.20251e-05 scale 0.5\n 31 0.0696719295 trust 1.56327e-05 scale 0.125\n 33 0.0696719261 trust 4.06449e-06 scale 0.0625\n",
+      "operation": "replay"
+    },
+    {
+      "time_utc": "2026-12-09T13:09:20.237112+00:00",
+      "command": "python3 -I upstream/check.py submission.json",
+      "exit_code": 0,
+      "stdout": "{\n \"valid\": true,\n \"instance\": \"P1-19\",\n \"J\": 0.06968030085526691,\n \"J_h\": 0.06968000868471959,\n \"J_h2\": 0.06968022781263009,\n \"error_estimate\": 7.304263683246177e-08,\n \"t_peak\": 28.06082692832047,\n \"t_end\": 3504.1192863135043,\n \"steps_fine\": 368287,\n \"energy_error\": 3.6708678319286037e-09,\n \"runs\": {\n  \"h=0.01\": {\n   \"J\": 0.06968000868471959,\n   \"t_peak\": 28.06110746648054,\n   \"t_end\": 3012.9579759510275,\n   \"steps\": 183476,\n   \"free_flight_jumps\": 62,\n   \"energy_error\": 1.4881873733330053e-08,\n   \"max_final_overlap\": -3.368033731021569e-06,\n   \"max_final_approach_speed\": -0.0022212539191963612,\n   \"wall_impulse\": 3.0298680225916623,\n   \"wall_episodes\": 1,\n   \"t_first_wall\": 5.839120736689658,\n   \"t_last_wall\": 54.07484762551031,\n   \"t_last_contact\": 3012.957414874758,\n   \"last_contact\": \"bodies 1 and 2\",\n   \"wall_peaks\": [\n    {\n     \"J\": 0.06968000868471959,\n     \"t_peak\": 28.06110746648054,\n     \"t_start\": 5.839120736689658,\n     \"t_stop\": 54.07484762551031\n    }\n   ],\n   \"J_second_episode\": 0.0,\n   \"v_final\": [\n    -0.6612306729993108,\n    -0.6301442037311469,\n    -0.623737369429611,\n    -0.59590244262538,\n    -0.4712800098218659,\n    -0.4267646069838816,\n    -0.2795197458201064,\n    -0.25211970747917617,\n    -0.22982627481309933,\n    -0.20650323619255542,\n    -0.18205416905781158,\n    -0.17392728900692564,\n    -0.17044734226250177,\n    -0.16747002545235531,\n    -0.1286516881165085,\n    -0.0819873888079937,\n    -0.05688936537165007,\n    -0.04042622585766214,\n    -0.010450238994843356,\n    -0.0022212539191963612\n   ]\n  },\n  \"h=0.005\": {\n   \"J\": 0.06968022781263009,\n   \"t_peak\": 28.06082692832047,\n   \"t_end\": 3504.1192863135043,\n   \"steps\": 368287,\n   \"free_flight_jumps\": 61,\n   \"energy_error\": 3.6708678319286037e-09,\n   \"max_final_overlap\": -4.070589056937024e-07,\n   \"max_final_approach_speed\": -0.0022302312670458755,\n   \"wall_impulse\": 3.0298677177973126,\n   \"wall_episodes\": 1,\n   \"t_first_wall\": 5.839120736689664,\n   \"t_last_wall\": 54.0756892401688,\n   \"t_last_contact\": 3504.1190057753697,\n   \"last_contact\": \"bodies 1 and 2\",\n   \"wall_peaks\": [\n    {\n     \"J\": 0.06968022781263009,\n     \"t_peak\": 28.06082692832047,\n     \"t_start\": 5.839120736689664,\n     \"t_stop\": 54.0756892401688\n    }\n   ],\n   \"J_second_episode\": 0.0,\n   \"v_final\": [\n    -0.6612302776274924,\n    -0.630134216047694,\n    -0.6246597682706932,\n    -0.5959695472971238,\n    -0.47127825949838015,\n    -0.42676470903908015,\n    -0.27951974538139895,\n    -0.2521226002787854,\n    -0.22982165167953408,\n    -0.20649415826084327,\n    -0.18205444805289164,\n    -0.17392311188591272,\n    -0.17044609487420423,\n    -0.16743896226865798,\n    -0.1286623314797955,\n    -0.08198299116253034,\n    -0.05688437893425296,\n    -0.04043617924059201,\n    -0.010437431937634217,\n    -0.0022302312670458755\n   ]\n  }\n },\n \"sum_r\": 6.31256417,\n \"record_J\": 0.069905,\n \"improves_record\": true\n}\n",
+      "operation": "replay"
+    },
+    {
+      "time_utc": "2026-12-09T13:09:22.569939+00:00",
+      "command": "python3 independent.py",
+      "exit_code": 0,
+      "stdout": "{\n  \"method\": \"DOP853\",\n  \"horizon\": 80,\n  \"max_step\": 0.025,\n  \"J\": 0.06968029901116342,\n  \"t_peak\": 28.06095865792974\n}\n",
+      "operation": "replay"
+    },
+    {
+      "time_utc": "2026-12-09T13:09:23.126694+00:00",
+      "command": "python3 -I verify.py",
+      "exit_code": 0,
+      "stdout": "19 feasible radii; sum 6.31256417\nOfficial whole-event J 0.069680300855; required J <= 0.069805\nImprovement over unrounded baseline 0.000224359076\nIndependent first-pulse J 0.069680299011; end of audit window t=80\n",
+      "operation": "replay"
+    }
+  ]
+}
