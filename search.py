@@ -25,7 +25,14 @@ def main():
         lib.screen(r, 0.003, 150, len(peaks), peaks)
         return peaks
 
-    r = np.array(json.loads(args.initial.read_text())["radii"], dtype=float)
+    initial = json.loads(args.initial.read_text())
+    radii = initial.get("radii") if isinstance(initial, dict) else None
+    # The native routine reads exactly 19 doubles. Check before crossing the ABI.
+    if (not isinstance(radii, list) or len(radii) != 19
+            or not all(type(x) in (int, float) and 0.135 <= x <= 1 for x in radii)
+            or sum(radii) > 7.88 + 1e-12):
+        parser.error("P1-19 requires 19 radii in [0.135, 1] with sum at most 7.88")
+    r = np.array(radii, dtype=float)
     trust = 0.018
     for iteration in range(args.iterations):
         peaks = trace(r)

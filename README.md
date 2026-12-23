@@ -1,12 +1,12 @@
 # PC-851 · Stoßdämpfung mit einer Kette aus 19 Kugeln
 
-Gesucht ist eine Folge von 19 Radien, welche die größte während des gesamten Stoßes übertragene Wandkraft senkt. Der veröffentlichte Entwurf erzielt im offiziellen Prüfprogramm \(J=0{,}06990465993143806\). Die dort implementierte Rekordgrenze liegt bei \(J\leq0{,}069805\).
+Gesucht ist eine Folge von 19 Radien, welche die größte während des gesamten Stoßes übertragene Wandkraft senkt. Der ursprüngliche Referenzentwurf erzielt im offiziellen Prüfprogramm \(J=0{,}06990465993143806\). Die dort implementierte Rekordgrenze liegt bei \(J\leq0{,}069805\).
 
 Die Ausgangsrechnung und alle 16 Selbsttests des unveränderten Checkers wurden am 9. Dezember 2026 reproduziert. Für die Suche betrachten wir mehrere lokale Kraftspitzen gleichzeitig. Ein Kandidat muss anschließend im Originalprogramm bis zum Ende aller Kontakte bestehen. [Aufgabe](https://github.com/OpenRSI-Foundation/physics-commons/issues/178) · [Prüfprogramm](https://github.com/xallace/physics-commons-p1/tree/a6b7b934e9c3f463edd26faf22a8a55e2ada01a3) · [Fraternali, Porter und Daraio](https://arxiv.org/abs/0802.1451)
 
 ## Ergebnis
 
-Für die Radien in [submission.json](submission.json) liefert der offizielle Checker `valid: true`, `improves_record: true` und **J = 0,06968030085526691**. Die Spitzenkraft sinkt gegenüber dem reproduzierten Referenzentwurf um 0,0002243591, rund 0,321 %. [Audit](audit.md) · [Vollständiges Prüfergebnis](verdict.json) · [Arbeitsprotokoll](log.md)
+Für die Radien in [submission.json](submission.json) liefert der offizielle Checker `valid: true`, `improves_record: true` und **J = 0,06968030085526691**. Die Spitzenkraft sinkt gegenüber dem reproduzierten Referenzentwurf um 0,0002243591, rund 0,321 %. Das Prüffeld `improves_record` vergleicht mit der fest eingebauten Referenz. Im [Beitrag #392](https://github.com/OpenRSI-Foundation/physics-commons/issues/392) geht es um diese Verbesserung. [Beitrag #389](https://github.com/OpenRSI-Foundation/physics-commons/issues/389) erreicht mit 0,06618641 einen niedrigeren Wert. [Audit](audit.md) · [Vollständiges Prüfergebnis](verdict.json) · [Arbeitsprotokoll](log.md)
 
 ## Reproduktion
 
